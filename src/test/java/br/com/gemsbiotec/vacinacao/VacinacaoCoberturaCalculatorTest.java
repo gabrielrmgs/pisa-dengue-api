@@ -22,6 +22,14 @@ class VacinacaoCoberturaCalculatorTest {
     }
 
     @Test
+    void coberturaRepresentativaUsaMenorFaixaEAceitaNulos() {
+        assertEquals(40.0, VacinacaoCoberturaCalculator.coberturaRepresentativa(40.0, 80.0));
+        assertEquals(80.0, VacinacaoCoberturaCalculator.coberturaRepresentativa(null, 80.0));
+        assertEquals(40.0, VacinacaoCoberturaCalculator.coberturaRepresentativa(40.0, null));
+        assertNull(VacinacaoCoberturaCalculator.coberturaRepresentativa(null, null));
+    }
+
+    @Test
     void meta90ArredondaParaCima() {
         assertEquals(90, VacinacaoCoberturaCalculator.meta90(100));
         assertEquals(9, VacinacaoCoberturaCalculator.meta90(10));
