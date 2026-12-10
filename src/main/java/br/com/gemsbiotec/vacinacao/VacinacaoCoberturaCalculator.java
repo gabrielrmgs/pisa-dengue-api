@@ -29,6 +29,20 @@ public final class VacinacaoCoberturaCalculator {
         return coberturaPercentual != null && coberturaPercentual > 100.0;
     }
 
+    /**
+     * Menor cobertura entre as faixas disponiveis; null se nenhuma estiver disponivel.
+     * Evita ternario misturando double e Double, que faz unboxing de null (NPE).
+     */
+    public static Double coberturaRepresentativa(Double cobertura10a14, Double cobertura18a59) {
+        if (cobertura10a14 == null) {
+            return cobertura18a59;
+        }
+        if (cobertura18a59 == null) {
+            return cobertura10a14;
+        }
+        return Math.min(cobertura10a14, cobertura18a59);
+    }
+
     public static Integer meta90(Integer populacaoAlvo) {
         if (populacaoAlvo == null) {
             return null;

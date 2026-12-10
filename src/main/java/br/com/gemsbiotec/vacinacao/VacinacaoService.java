@@ -270,9 +270,7 @@ public class VacinacaoService {
         Integer meta10a14 = VacinacaoCoberturaCalculator.meta90(populacaoAlvo10a14);
         Integer meta18a59 = VacinacaoCoberturaCalculator.meta90(populacaoAlvo18a59);
 
-        Double coberturaRepresentativa = cobertura10a14 != null && cobertura18a59 != null
-                ? Math.min(cobertura10a14, cobertura18a59)
-                : (cobertura10a14 != null ? cobertura10a14 : cobertura18a59);
+        Double coberturaRepresentativa = VacinacaoCoberturaCalculator.coberturaRepresentativa(cobertura10a14, cobertura18a59);
 
         // Cobertura >100% numa das faixas indica que a populacao-alvo do bairro nao reflete
         // a area real atendida pela unidade (ver VacinacaoCoberturaCalculator.isInconsistente).
